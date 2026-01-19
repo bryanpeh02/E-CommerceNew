@@ -1,0 +1,72 @@
+﻿@using E_Commerce.Models.Product
+@model IEnumerable<Products>
+@{
+	ViewData["Title"] = "HomePage";
+	Layout = "_Layout";
+}
+<link rel="stylesheet" href="~/css/HomePage.css" />
+
+<body style="background-image: url('https://images.unsplash.com/photo-1617696618050-b0fef0c666af?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+	  background-repeat: no-repeat;
+	  background-attachment: fixed;
+	  background-size: 100% 100%;">
+
+	<!-- Header -->
+	<header>
+		<h1 style="max-width:100%; font-family:cursive; color:#FF55BB">Fuel Your Passion, Embrace the Game!</h1>
+		<h1 style="max-width:100%; font-family:FangSong; color:#FF55BB">激发你的热情，拥抱游戏!</h1>
+	</header>
+	<!-- Fin du header -->
+	<!-- Section principale -->
+	<section class="main">
+
+		<!-- Toutes les cartes -->
+
+		<div class="cards" style="display:ruby!important">
+			@foreach (var i in Model)
+			{
+				<div class="card" style="margin-bottom:10px; width:300px;height:560px">
+
+					<img src="/Image/@i.Image" style="width:300px;height:300px">
+					<div class="card-header">
+						<h4 class="title" style="font-family:cursive">@i.ProductName</h4>
+					</div>
+					<div style="text-align:right; text-decoration:none !important">
+						@if (i.Discount == 0)
+						{
+							<h4 class="price" style="font-family:cursive">RM @i.Normal_Price</h4>
+						}
+						else
+						{
+							<h4 class="price" style="font-family:cursive">RM @i.AfterDiscountPrice</h4>
+						}
+					</div>
+					<div class="card-body">
+						<p style="font-family:cursive">@i.Description</p>
+						<p style="font-family:cursive; text-align:right">Stock: @i.Stock</p>
+					</div>
+					
+
+					<a style="text-align:center" class="button" href="~/Customer/AddToCart?ProductId=@i.Id"><i class="indigo-text text-lighten-1 large material-symbols-outlined">add_shopping_cart</i></a>
+				</div>
+			}
+			@if (TempData["Error"] != null)
+			{
+				<script type="text/javascript">
+					alert('@TempData["Error"]');
+				</script>
+
+			}
+</body>
+
+
+	</div>
+<!-- Fin de toutes les cartes -->
+<!-- Video de presentation -->
+@* 	<div class="video">
+		<iframe src="https://www.youtube.com/embed/2COSkxxOtXY" allowfullscreen></iframe>
+	</div> *@
+<!-- Fin de la video de presentation -->
+</section>
+<!-- Fin de la section principale -->
+<!-- Pied de page -->

@@ -1,0 +1,194 @@
+﻿@using E_Commerce.ViewModels
+@model Seller_Profile
+@{
+	ViewData["Title"] = "Profile";
+	Layout = null;
+}
+
+<link rel="stylesheet" href="~/css/newProfileCss.css" />
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+
+<div id='settings' ontouchstart>
+	<input class='nav' name='nav' type='radio' @ViewBag.ProfileChecked>
+	<span class='nav'>Profile</span>
+	<input class='nav' name='nav' type='radio' @ViewBag.AccountChecked>
+	<span class='nav'>Account</span>
+	<input class='nav' name='nav' type='radio'>
+	<span class='nav'>DashBoard</span>
+	<input class='nav' name='nav' type='radio'>
+	<span class='nav'>Main Page</span>
+	<main class='content'>
+		<section id='profile'>
+			<form method="post" action="~/Seller/UpdateProfile" enctype="multipart/form-data">
+				<ul>
+					<li class='large padding avatar'>
+						<span id="imagePreview"
+							  style="background-image: url('@(Model.Profile.Image == null ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUsTk8IfTGNSaQrU-aGGD-8rxE2pdK6Mm_53uXC10sRf9teYtYMyodpspq3CKdt7SYrVo&usqp=CAU" : "/Image/" + Model.Profile.Image)');">
+						  </span>
+						<div>
+							<fieldset class='material-button'>
+								<div>
+									<input type="file" name="file" onchange="previewImage(event)" />
+								</div>
+							</fieldset>
+						</div>
+					</li>
+					<li>
+						<fieldset class='material'>
+							<div>
+								<input required type='text' name="Full_Name" value='@Model.Profile.Full_Name'>
+								<label>Name</label>
+								<hr>
+							</div>
+						</fieldset>
+					</li>
+					<li>
+						<fieldset class='material'>
+							<div>
+								<input required type='text' name="NRIC" value="@Model.Profile.NRIC">
+								<label>NRIC</label>
+								<hr>
+							</div>
+						</fieldset>
+					</li>
+					<li>
+						<fieldset class='material'>
+							<div>
+								<input required type='text' name="PhoneNumber" value="@Model.Profile.PhoneNumber">
+								<label>Phone Number</label>
+								<hr>
+							</div>
+						</fieldset>
+					</li>
+					<li>
+						<fieldset>
+							<div>
+								<select class="loselect" required name="Country" >
+									@if (Model.Profile.Country == null )
+									{
+										<option disable selected>---Select A State---</option>
+									}
+									else
+									{
+										<option selected value="@Model.Profile.Country">@Model.Profile.Country</option>
+									}
+									<option value="Johor">Johor</option>
+									<option value="Kedah">Kedah</option>
+									<option value="Kelantan">Kelantan</option>
+									<option value="Malaca">Malaca</option>
+									<option value="N.Sembilan">N.Sembilan</option>
+									<option value="Pahang">Pahang</option>
+									<option value="Penang">Penang</option>
+									<option value="Perak">Perak</option>
+									<option value="Perlis">Perlis</option>
+									<option value="Sabah">Sabah</option>
+									<option value="Sarawak">Sarawak</option>
+									<option value="Selangor">Selangor</option>
+									<option value="Terrengganu">Terrengganu</option>
+									<option value="Kuala Lumpur">Kuala Lumpur</option>
+									<option value="Labuan">Labuan</option>
+									<option value="Putrajaya">Putrajaya</option>
+								</select>
+								<label class="lola">State</label>
+
+							</div>
+						</fieldset>
+					</li>
+					<li class='large padding'>
+						<fieldset class='material-button center'>
+							<div>
+								<p style="color:red; text-align:center">@ViewBag.ProfileErrorMsg</p>
+							</div>
+						</fieldset>
+					</li>
+					<li class='large padding'>
+						<fieldset class='material-button center'>
+							<div>
+								<input class='save' type='submit' value='Save'>
+							</div>
+						</fieldset>
+					</li>
+				</ul>
+			</form>
+		</section>
+		<section id='account'>
+			<form method="post" action="~/Seller/ChangePassword">
+				<ul>
+					<li>
+						<fieldset class='material'>
+							<div>
+								<input type='text' name="Email" value='@(Model.Profile.Email == null ? "example@gmail.com" : "" + Model.Profile.Email)' );'>
+								<label>Email</label>
+								<hr>
+							</div>
+						</fieldset>
+					</li>
+					<li>
+						<fieldset class='material'>
+							<div>
+								<input required type='text' name="Seller.UserName" value="@Model.Seller.UserName">
+								<label>Username</label>
+								<hr>
+							</div>
+						</fieldset>
+					</li>
+					<li>
+						<fieldset class='material'>
+							<div>
+								<input required type='password' name="Seller.Password" value="@Model.Seller.Password">
+								<label>Password</label>
+								<hr>
+							</div>
+						</fieldset>
+					</li>
+					<li>
+						<fieldset class='material'>
+							<div>
+								<input required type='password' name="ConfirmPassword">
+								<label>Confirm Password</label>
+								<hr>
+							</div>
+						</fieldset>
+					</li>
+					<li class='large padding'>
+						<fieldset class='material-button center'>
+							<div>
+								<input class='save' type='submit' value='Save'>
+							</div>
+						</fieldset>
+					</li>
+					<li class='large padding'>
+						<fieldset class='material-button center'>
+							<div>
+								<p style="color:red; text-align:center">@ViewBag.ErrorMsg</p>
+							</div>
+						</fieldset>
+					</li>
+				</ul>
+			</form>
+		</section>
+		<section class='upcoming' id='DashBoard'>
+			<h1>Go To DashBoard</h1>
+			<a href="~/Seller/DashBoard" style="text-decoration:none"><button type="button" class="btn btn-primary btn-lg">Go To DashBoard</button></a>
+
+		</section>
+		<section class='upcoming' id='HomePage'>
+			<h1>Go To Main Page</h1>
+			<a href="~/Home/Index" style="text-decoration:none"><button type="button" class="btn btn-primary btn-lg">Go To Main Page</button></a>
+		</section>
+	</main>
+</div>
+
+<script>
+	function previewImage(event) {
+		var input = event.target;
+		var reader = new FileReader();
+		reader.onload = function () {
+			var dataURL = reader.result;
+			var span = document.getElementById('imagePreview');
+			span.style.backgroundImage = "url('" + dataURL + "')";
+		};
+		reader.readAsDataURL(input.files[0]);
+	}
+</script>

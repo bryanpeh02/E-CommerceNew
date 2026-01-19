@@ -1,0 +1,93 @@
+﻿@model E_Commerce.Models.Product.Products
+
+@{
+	ViewData["Title"] = "UpdateProduct";
+	Layout = "_SellerLayout";
+}
+
+<link rel="stylesheet" href="~/css/UpdateProduct.css" />
+<link href="https://fonts.googleapis.com/css?family=Comfortaa|Prompt:400,600" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.4.1/css/simple-line-icons.min.css" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" />
+
+<form method="post" action="~/Seller/UpdateProduct" enctype="multipart/form-data">
+	<input type="hidden" name="Id" value="@Model.Id" />
+	<div class="main-content printed">
+		<div class="header"> <span>Edit Product</span></div>
+		<div class="id__wrapper">
+			<div class="deco"></div>
+			<label class="your-face" id="image-form" for="image-input">
+				<input type="file" name="Image" id="image-input" src="/Image/@Model.Image" />
+				<div class="image-persuader">Upload Image Here</div><img id="imager" src="#" alt="Your Image Here" />
+			</label>
+			<div class="job">
+				<label>Product Name</label>
+				<input type="text" name="ProductName" value="@Model.ProductName" />
+			</div>
+			<div class="name">
+				<label>Description</label>
+				<input type="text" name="Description" value="@Model.Description" />
+			</div>
+			<div class="country">
+				<label>Normal Price</label>
+				<input type="text" name="Normal_Price" value="@Model.Normal_Price" />
+			</div>
+			<div class="twitter">
+				<label>Discount</label>
+				<input type="text" name="Discount" value="@Model.Discount" />
+			</div>
+			<div class="codepen">
+				<label>Stock</label>
+				<input type="text" name="Stock" value="@Model.Stock" />
+			</div>
+			<div class="">
+				<label>Status</label>
+				<select style="display:initial" name="Status">
+					<option value="@ProductStatus.Active" selected="@(Model.Status == ProductStatus.Active)">Active</option>
+					<option value="@ProductStatus.Inactive" selected="@(Model.Status == ProductStatus.Inactive)">Inactive</option>
+				</select>
+			</div>
+		</div>
+	</div>
+	<div>
+		<p style="color:red ; text-align:center">@ViewBag.ErrorMsg</p>
+	</div>
+
+	<aside class="context">
+		<div class="explanation">
+			<input class="js-switch" type="submit" value="Submit" />
+		</div>
+</form>
+
+
+
+<script>
+	$(function () {
+		//toggle for form & badge
+		$("#imager").css("visibility", 'visible');
+		$("#imager").attr("src", "/Image/@Model.Image");
+		$(".js-switch").click(function () {
+			$(".main-content").toggleClass("as-card");
+		});
+
+
+		//code for image preview
+		var reader = new FileReader();
+		reader.onload = function (e) {
+			$("#imager").attr("src", e.target.result);
+		};
+
+		function readURL(input) {
+			if (input.files && input.files[0]) {
+				$("#imager").css("visibility", 'visible');
+				reader.readAsDataURL(input.files[0]);
+			}
+		}
+
+		$("#image-input").change(function () {
+			readURL(this);
+		});
+	})
+
+
+</script>

@@ -1,0 +1,100 @@
+﻿@model E_Commerce.Models.Product.Products
+
+@{
+	ViewData["Title"] = "ProductDetails";
+	Layout = "_SellerLayout";
+}
+
+<h4 style="margin: 4.1rem 0 1.68rem 0;text-align:center">ProductDetails</h4>
+<style>
+
+	nav {
+		color: #fff;
+		background-color: #ee6e73;
+		width: 100%;
+		height: 56px;
+		position: fixed;
+		top: 0;
+		line-height: 56px;
+		right: 0;
+	}
+</style>
+<div>
+	<div class="row" style="margin-left:400px; margin-right:200px">
+		<div class="row">
+			<div class="col">
+				Image
+			</div>
+			<div class="col">
+				<img src="/Image/@Model.Image" width="150px" height="150px" />
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col">
+				@Html.DisplayNameFor(model => model.ProductName)
+			</div>
+			<div class="col">
+				@Model.Description
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col">
+				@Html.DisplayNameFor(model => model.Description)
+			</div>
+			<div class="col">
+				@Html.DisplayFor(model => model.Description)
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col">
+				@Html.DisplayNameFor(model => model.Normal_Price)
+			</div>
+			<div class="col">
+				RM @Html.DisplayFor(model => model.Normal_Price)
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col">
+				@Html.DisplayNameFor(model => model.Discount)
+			</div>
+			<div class="col">
+				@Html.DisplayFor(model => model.Discount) %
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col">
+				@Html.DisplayNameFor(model => model.AfterDiscountPrice)
+			</div>
+			<div class="col">
+				RM @Html.DisplayFor(model => model.AfterDiscountPrice)
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col">
+				@Html.DisplayNameFor(model => model.Stock)
+			</div>
+			<div class="col">
+				@Html.DisplayFor(model => model.Stock)
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col">
+				@Html.DisplayNameFor(model => model.Status)
+			</div>
+			<div class="col">
+				@Html.DisplayFor(model => model.Status)
+			</div>
+		</div>
+
+	</div>
+</div>
+<div style="margin-left:42%; margin-bottom:20px">
+	<a class="btn btn-secondary" asp-action="ProductList">Back to List</a>
+</div>

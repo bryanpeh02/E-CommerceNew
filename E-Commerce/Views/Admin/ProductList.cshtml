@@ -1,0 +1,113 @@
+﻿@model IEnumerable<E_Commerce.Models.Product.Products>
+
+@{
+	ViewData["Title"] = "ProductList";
+	Layout = "_AdminLayout";
+}
+<style>
+	.button {
+		background-color: white;
+		border: none;
+		color: white;
+		padding: 15px 32px;
+		text-align: center;
+		text-decoration: none;
+		display: inline-block;
+		font-size: 16px;
+		margin: 4px 2px;
+		cursor: pointer;
+	}
+
+</style>
+
+<h1 style="font-family:cursive">ProductList</h1>
+
+<table class="table">
+	<thead>
+		<tr>
+			<th>
+				@Html.DisplayNameFor(model => model.Image)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.ProductName)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Description)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Normal_Price)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Discount)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.AfterDiscountPrice)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Stock)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Status)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Sellers)
+			</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>
+					<img src="/Image/@item.Image" width="150px" />
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.ProductName)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Description)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Normal_Price)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Discount)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.AfterDiscountPrice)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Stock)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Status)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Sellers.UserName)
+				</td>
+				<td>
+					@if (item.Status == ProductStatus.Active)
+					{
+						<button class="button" onclick="deactivateFunction()" style="border-radius:10px"><a asp-action="ProductDeactive" asp-route-id="@item.Id">Deactive</a></button>
+					}
+					else
+					{
+						<button class="button" onclick="activateFunction()" style="border-radius:10px"><a asp-action="ProductActive" asp-route-id="@item.Id">Active</a></button>
+					}
+
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
+
+<script>
+	function deactivateFunction() {
+		alert("Product Deactivate");
+	}
+
+	function activateFunction() {
+		alert("Product Activate");
+	}
+</script>

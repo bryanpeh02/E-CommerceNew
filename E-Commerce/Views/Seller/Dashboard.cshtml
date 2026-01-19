@@ -1,0 +1,147 @@
+﻿	@using E_Commerce.Models.Selller
+@model Sellers
+@{
+	ViewData["Title"] = "Dashboard";
+	Layout = "_SellerLayout";
+}
+
+
+
+
+<div class="row">
+	<div class="col s6">
+		<div style="padding: 35px; width:100% !important" align="center" class="card">
+			<div class="row" style="margin:0 ">
+				<div class="left card-title">
+					<b>User Management</b>
+				</div>
+			</div>
+
+			<div class="row" style="margin:0">
+
+				<div class="col s1">
+					<a href="~/Seller/SellerProfile">			
+						<div style="padding: 30px; width:100%" class="grey lighten-3 col s5 waves-effect">
+							<i class="indigo-text text-lighten-1 large material-symbols-outlined">person</i>
+							<span class="indigo-text text-lighten-1"><h5>Seller Profile</h5></span>
+						</div>
+					</a>
+				</div>
+				@* <div class="col s1">
+					<a href="~/Seller/SellerProfile">
+						<div style="padding: 30px;width:100%" class="grey lighten-3 col s5 waves-effect">
+							<i class="indigo-text text-lighten-1 large material-symbols-outlined">manage_accounts</i>
+							<span class="indigo-text text-lighten-1"><h5>Edit Seller Profile</h5></span>
+						</div>
+					</a>
+				</div> *@
+
+			</div>
+		</div>
+	</div>
+
+	<div class="col s6">
+		<div style="padding: 35px; width:100% !important" align="center" class="card">
+			<div class="row" style="margin:0 ">
+				<div class="left card-title">
+					<b>Product Management</b>
+				</div>
+			</div>
+
+			<div class="row" style="margin:0">
+
+				<div class="col s1">
+					<a href="~/Seller/CreateProduct">
+						<div style="padding: 30px; width:100% !important" class="grey lighten-3 col s5 waves-effect">
+							<i class="indigo-text text-lighten-1 large material-icons">store</i>
+							<span class="indigo-text text-lighten-1"><h5>Create Product</h5></span>
+						</div>
+					</a>
+				</div>
+				<div class="col s1">
+					<a href="~/Seller/ProductList">
+						<div style="padding: 30px;width:100% !important" class="grey lighten-3 col s5 waves-effect">
+							<i class="indigo-text text-lighten-1 large material-icons">assignment</i>
+							<span class="indigo-text text-lighten-1"><h5>Product List</h5></span>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="row">
+	<div class="col s6">
+		<div style="padding: 35px; width:100% !important" align="center" class="card">
+			<div class="row" style="margin:0 ">
+				<div class="left card-title">
+					<b>Brand Management</b>
+				</div>
+			</div>
+
+			<div class="row" style="margin:0">
+
+				<div class="col s1">
+					<a href="~/Seller/CreateBrand">			
+						<div style="padding: 30px; width:100%" class="grey lighten-3 col s5 waves-effect">
+							<i class="indigo-text text-lighten-1 large material-symbols-outlined">sell</i>
+							<span class="indigo-text text-lighten-1"><h5>Create Brand</h5></span>
+						</div>
+					</a>
+				</div>
+				<div class="col s1">
+					<a href="~/Seller/CreateBrand">
+						<div style="padding: 30px;width:100%" class="grey lighten-3 col s5 waves-effect">
+							<i class="indigo-text text-lighten-1 large material-symbols-outlined">summarize</i>
+							<span class="indigo-text text-lighten-1"><h5>Brand List</h5></span>
+						</div>
+					</a>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<div class="col s6">
+		<div style="padding: 35px; width:100% !important" align="center" class="card">
+			<div class="row" style="margin:0 ">
+				<div class="left card-title">
+					<b>Category Management</b>
+				</div>
+			</div>
+
+			<div class="row" style="margin:0">
+
+				<div class="col s1">
+					<a href="~/Seller/CreateBrand">
+						<div style="padding: 30px; width:100% !important" class="grey lighten-3 col s5 waves-effect">
+							<i class="indigo-text text-lighten-1 large material-symbols-outlined">assignment_add</i>
+							<span class="indigo-text text-lighten-1"><h5>Create Category</h5></span>
+						</div>
+					</a>
+				</div>
+				<div class="col s1">
+					<a href="~/Seller/CreateBrand">
+						<div style="padding: 30px;width:100% !important" class="grey lighten-3 col s5 waves-effect">
+							<i class="indigo-text text-lighten-1 large material-symbols-outlined">lists</i>
+							<span class="indigo-text text-lighten-1"><h5>Category List</h5></span>
+						</div>
+					</a>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+<script>
+	$('.button-collapse').sideNav();
+
+	$('.collapsible').collapsible();
+
+	$('select').material_select();
+</script>
+

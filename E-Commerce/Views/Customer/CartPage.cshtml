@@ -1,0 +1,119 @@
+﻿@using E_Commerce.ViewModels
+@model IEnumerable<CartProduct>
+@{
+	ViewData["Title"] = "CartPage";
+	Layout = "_Layout";
+}
+
+<h1 style="font-family:cursive">CartPage</h1>
+<br />
+<table width="100%">
+	<thead>
+		<tr style="font-family:cursive ; border: 1px solid black; text-align:center">
+			<th>Image</th>
+			<th>Product Name</th>
+			<th>Price</th>
+			<th>Quantity</th>
+			<th>Sub Total</th>
+			<th><a href="~/Customer/DeleteAllActive" style="text-decoration:none">Delete All</a></th>
+		</tr>
+	</thead>
+	<tbody style="font-family:cursive ;border: 1px solid black; text-align:center">
+		@foreach (var i in Model.Where(x => x.Products.Status == ProductStatus.Active))
+		{
+			<tr>
+				<td><img style="width:150px; height:150px" src="/Image/@i.Products.Image" /></td>
+				<td>@i.Products.ProductName</td>
+				<td>
+					RM @i.Products.AfterDiscountPrice.ToString("0.00")
+				</td>
+				<td>
+					@if (i.Cart.Quantity > 1)
+					{
+						<a href="~/Customer/Minus?CartId=@i.Cart.Id">
+							<i class="bi bi-dash-square"></i>
+						</a>
+					}
+
+					@i.Cart.Quantity
+
+					@if (i.Products.Stock > i.Cart.Quantity)
+					{
+						<a href="~/Customer/Plus?CartId=@i.Cart.Id">
+							<i class="bi bi-plus-square"></i>
+						</a>
+					}
+
+				</td>
+				<td>RM @(i.Products.AfterDiscountPrice * i.Cart.Quantity)</td>
+				<td>
+					<a href="~/Customer/DeleteCart?CartId=@i.Cart.Id">
+						<i class="bi bi-trash"></i>
+					</a>
+				</td>
+			</tr>
+		}
+
+	</tbody>
+</table>
+<table align="right" style="margin-top:10px">
+	<tr>
+		<td colspan="5"></td>
+		<td>Sub Total: </td>
+		<td>RM @ViewBag.SubTotal</td>
+	</tr>
+	<tr>
+		<td colspan="5"></td>
+		<td>Tax: </td>
+		<td>RM @ViewBag.Tax</td>
+	</tr>
+	<tr>
+		<td colspan="5"></td>
+		<td>Grand Total: </td>
+		<td>RM @ViewBag.GrandTotal</td>
+	</tr>
+</table>
+
+<a href="~/Payment/PaymentCheckOut" class="btn btn-outline-success" style="margin-top:10px">Check Out</a>
+
+
+@if (Model.Where(x => x.Products.Status != ProductStatus.Active).Count() > 0)
+{
+	<hr />
+	<h3>Inactive Product</h3>
+
+	<table width="100%">
+		<thead>
+			<tr>
+				<th>Image</th>
+				<th>Product Name</th>
+				<th>Price</th>
+				<th>Quantity</th>
+				<th>Sub Total</th>
+				<th><a href="~/Customer/DeleteAllInactive">Delete All</a></th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var i in Model.Where(x => x.Products.Status != ProductStatus.Active))
+			{
+				<tr>
+					<td><img src="/Image/@i.Products.Image" /></td>
+					<td>@i.Products.ProductName</td>
+					<td>
+						@i.Products.AfterDiscountPrice
+					</td>
+					<td>
+						@i.Cart.Quantity
+					</td>
+					<td>@(i.Products.AfterDiscountPrice * i.Cart.Quantity)</td>
+					<td>
+						<a href="~/Customer/DeleteCart?CartId=@i.Cart.Id">
+							<i class="bi bi-trash"></i>
+						</a>
+					</td>
+				</tr>
+			}
+
+		</tbody>
+	</table>
+}

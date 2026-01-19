@@ -1,0 +1,89 @@
+﻿@model IEnumerable<E_Commerce.Models.Product.Products>
+
+@{
+	ViewData["Title"] = "ProductList";
+	Layout = "_SellerLayout";
+}
+<style>
+
+
+</style>
+
+<div style="margin:30px">
+	<h3 style="text-align:center">ProductList</h3>
+
+	<table class="table" style="border:double ">
+		<thead>
+			<tr>
+				<th>
+					@Html.DisplayNameFor(model => model.Image)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.ProductName)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Normal_Price)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Stock)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Status)
+				</th>
+
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var item in Model)
+			{
+				<tr>
+					<td>
+						<img src="/Image/@item.Image" width="150px" height="150px" />
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.ProductName)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Normal_Price)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Stock)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Status)
+					</td>
+
+					<td>
+						<a style="margin-right:20px" class="btn btn-secondary" asp-action="UpdateProduct" asp-route-id="@item.Id">Edit</a> 
+						<a style="margin-right:20px" class="btn btn-secondary" asp-action="ProductDetails" asp-route-id="@item.Id">Details</a> 
+
+						<!-- Button trigger modal -->
+						<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal_@item.Id">
+							Delete
+						</button>
+
+						<!-- Modal -->
+						<div style="top:110px" class="modal fade" id="exampleModal_@item.Id" tabindex="-1" aria-labelledby="exampleModalLabel_@item.Id" aria-hidden="true">
+							<div class="modal-dialog">
+								<div class="modal-content" style="top:80px ; border:solid 1px black">
+									<div class="modal-header">
+										<h5 class="modal-title" id="exampleModalLabel_@item.Id">Modal title</h5>
+										<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+									</div>
+									<div class="modal-body">
+										Are You Sure Want To Delete @item.ProductName?
+									</div>
+									<div class="modal-footer">
+										<a class="btn btn-secondary" asp-action="DeleteProduct" asp-route-id="@item.Id">Delete</a>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</div>

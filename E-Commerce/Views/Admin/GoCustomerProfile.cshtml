@@ -1,0 +1,46 @@
+﻿@model E_Commerce.Models.Customer.CustomerProfile
+
+@{
+    ViewData["Title"] = "GoCustomerProfile";
+    Layout = "_AdminLayout";
+}
+
+<div style="margin-left:400px; margin-right:200px">
+    <h4 style="margin-left:50px;font-family:cursive">CustomerProfile</h4>
+
+    <dl class="row" style="margin-top:50px">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Image)
+        </dt>
+        <dd class = "col-sm-10">
+            <img src="/Image/@Model.Image" width="150px" />
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Full_Name)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Full_Name)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.NRIC)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.NRIC)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.PhoneNumber)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.PhoneNumber)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Country)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Country)
+        </dd>
+    </dl>
+</div>
+<div style="margin-left:42%; margin-bottom:20px">
+    <a class="btn btn-secondary" asp-action="CustomerList">Back to List</a>
+</div>
